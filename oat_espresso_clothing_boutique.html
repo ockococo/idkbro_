@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oat & Espresso | Slow-Living Apparel</title>
+    
+    <!-- Load Tailwind CSS for responsive, utility-first styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Load Google Fonts: Playfair Display for warm editorial headings, Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Load Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Configure Custom Warm Coffee & Oatmeal Palette in Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',   // Warm milk foam background
+                            100: '#F6EFE6',  // Soft oatmeal surface
+                            200: '#EADDCF',  // Warm linen border
+                        },
+                        espresso: {
+                            700: '#5C3D2E',  // Roasted bean secondary text
+                            800: '#3E2723',  // Deep espresso primary buttons
+                            900: '#261714',  // Dark roast headings
+                        },
+                        caramel: {
+                            500: '#C87D55',  // Warm terracotta/caramel accent
+                            600: '#B0653E',  // Rich burnt caramel hover
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-caramel-500 selection:text-white">
+
+    <!-- ==================== 1. NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-espresso-800 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-caramel-500 transition-colors">
+                    <i class="fa-solid fa-shirt text-base"></i>
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-tight text-espresso-900">Oat & Espresso</span>
+                    <span class="block text-[11px] uppercase tracking-widest text-espresso-700 font-semibold -mt-1">Slow-Living Apparel</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-espresso-700">
+                <a href="#home" class="hover:text-caramel-600 transition-colors">Lookbook</a>
+                <a href="#collection" class="hover:text-caramel-600 transition-colors">Collection</a>
+                <a href="#ethos" class="hover:text-caramel-600 transition-colors">Our Craft</a>
+            </nav>
+
+            <!-- Shopping Bag Trigger Button -->
+            <button onclick="toggleBag(true)" class="relative flex items-center gap-2.5 bg-espresso-800 hover:bg-espresso-700 text-cream-50 px-4 py-2.5 rounded-full text-sm font-medium transition-all shadow-sm active:scale-95">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="hidden sm:inline">My Bag</span>
+                <span id="bag-badge" class="bg-caramel-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO BANNER ==================== -->
+    <section id="home" class="relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-cream-100 border-b border-cream-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Left Column: Editorial Copy & CTA -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cream-200/80 text-espresso-800 text-xs font-semibold tracking-wide uppercase">
+                        <i class="fa-solid fa-feather-pointed text-caramel-600"></i>
+                        <span>Autumn / Winter Capsule • Organic Fabrics</span>
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso-900 leading-tight">
+                        Wrapped in warmth, tailored for <span class="italic text-caramel-600">slow mornings.</span>
+                    </h1>
+                    
+                    <p class="text-espresso-700 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Thoughtfully crafted knitwear, breathable Belgian linens, and timeless earth-toned staples designed to feel like your favorite Sunday café corner.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collection" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-espresso-800 hover:bg-espresso-700 text-cream-50 font-semibold text-sm transition-all shadow-md hover:shadow-lg text-center">
+                            Shop the Capsule
+                        </a>
+                        <a href="#ethos" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-cream-50 hover:bg-cream-200 text-espresso-900 border border-cream-200 font-semibold text-sm transition-all text-center">
+                            Fabric & Ethos
+                        </a>
+                    </div>
+
+                    <!-- Boutique Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-cream-200 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-espresso-900">100%</p>
+                            <p class="text-xs text-espresso-700">Natural Fibers</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-espresso-900">Small</p>
+                            <p class="text-xs text-espresso-700">Batch Tailored</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-espresso-900">Free</p>
+                            <p class="text-xs text-espresso-700">Studio Pickup</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Featured Lookbook Card -->
+                <div class="relative mx-auto w-full max-w-md lg:max-w-none">
+                    <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-espresso-800 relative">
+                        <img 
+                            src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80" 
+                            alt="Cozy neutral knitwear sweaters folded neatly" 
+                            onerror="this.src='https://placehold.co/800x600/3E2723/FDFBF7?text=Oat+%26+Espresso+Knitwear'"
+                            class="w-full h-full object-cover"
+                        >
+                        <!-- Floating Stylist Note Badge -->
+                        <div class="absolute bottom-4 left-4 right-4 sm:right-auto bg-cream-50/95 backdrop-blur-sm p-4 rounded-2xl shadow-lg border border-cream-200 flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-caramel-500/15 text-caramel-600 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-sparkles"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-caramel-600">Season Highlight</p>
+                                <p class="font-serif font-bold text-espresso-900">Oatmeal Chunky Merino Cardigan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE COLLECTION SECTION ==================== -->
+    <section id="collection" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+            <span class="text-xs font-bold uppercase tracking-widest text-caramel-600">Curated Wardrobe</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso-900">Autumn / Winter Pieces</h2>
+            <p class="text-espresso-700 text-sm sm:text-base">
+                Filter by silhouette, pick your preferred fit (XS–L), and add timeless staples to your shopping bag.
+            </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12">
+            <button onclick="filterCollection('all')" data-category="all" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-espresso-800 text-cream-50 shadow-sm">
+                All Pieces
+            </button>
+            <button onclick="filterCollection('knitwear')" data-category="knitwear" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-800 hover:bg-cream-200">
+                <i class="fa-solid fa-mitten mr-1.5 text-caramel-600"></i>Knitwear & Sweaters
+            </button>
+            <button onclick="filterCollection('tops')" data-category="tops" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-800 hover:bg-cream-200">
+                <i class="fa-solid fa-shirt mr-1.5 text-caramel-600"></i>Tops & Shirts
+            </button>
+            <button onclick="filterCollection('bottoms')" data-category="bottoms" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-800 hover:bg-cream-200">
+                <i class="fa-solid fa-socks mr-1.5 text-caramel-600"></i>Bottoms
+            </button>
+            <button onclick="filterCollection('outerwear')" data-category="outerwear" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cream-100 text-espresso-800 hover:bg-cream-200">
+                <i class="fa-solid fa-vest mr-1.5 text-caramel-600"></i>Outerwear & Accessories
+            </button>
+        </div>
+
+        <!-- Product Grid (Populated Dynamically via JavaScript) -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Product cards will be injected here by renderProducts() -->
+        </div>
+    </section>
+
+    <!-- ==================== 4. BRAND ETHOS BANNER ==================== -->
+    <section id="ethos" class="py-16 bg-espresso-900 text-cream-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-3xl bg-espresso-800/60 border border-espresso-700 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-caramel-500/20 text-caramel-500 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold">Earth-Toned Dyeing</h3>
+                    <p class="text-cream-200 text-sm leading-relaxed">
+                        Our palette of espresso, oat milk, and terracotta uses low-impact botanical dyes that age gracefully.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-espresso-800/60 border border-espresso-700 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-caramel-500/20 text-caramel-500 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-scissors"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold">Relaxed Silhouettes</h3>
+                    <p class="text-cream-200 text-sm leading-relaxed">
+                        Every seam is tailored for effortless layering—whether you're reading at a corner café or strolling outdoors.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl bg-espresso-800/60 border border-espresso-700 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-caramel-500/20 text-caramel-500 flex items-center justify-center mx-auto text-xl">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold">Plastic-Free Packaging</h3>
+                    <p class="text-cream-200 text-sm leading-relaxed">
+                        Orders arrive wrapped in recycled kraft paper tied with cotton twine, or ready for local studio pickup.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. FOOTER ==================== -->
+    <footer class="bg-cream-100 border-t border-cream-200 py-10 text-center text-sm text-espresso-700">
+        <div class="max-w-6xl mx-auto px-4 space-y-2">
+            <p class="font-serif text-lg font-bold text-espresso-900">Oat & Espresso — Slow-Living Apparel</p>
+            <p>Designed & coded for 12th-Grade Information Technology Web Development Assignment.</p>
+            <p class="text-xs text-espresso-700/75 pt-2">© 2026 Oat & Espresso Boutique. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== 6. SHOPPING BAG SLIDE-OVER DRAWER ==================== -->
+    <!-- Dark Backdrop Overlay -->
+    <div id="bag-backdrop" onclick="toggleBag(false)" class="fixed inset-0 bg-espresso-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+
+    <!-- Shopping Bag Drawer -->
+    <aside id="bag-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream-50 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col border-l border-cream-200">
+        
+        <!-- Bag Header -->
+        <div class="p-6 border-b border-cream-200 flex items-center justify-between bg-cream-100">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-caramel-600 text-xl"></i>
+                <h2 class="font-serif text-2xl font-bold text-espresso-900">Shopping Bag</h2>
+            </div>
+            <button onclick="toggleBag(false)" aria-label="Close Shopping Bag" class="w-9 h-9 rounded-full bg-cream-200 hover:bg-espresso-800 hover:text-cream-50 text-espresso-800 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="bag-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Selected garments will be dynamically rendered here -->
+        </div>
+
+        <!-- Bag Footer: Customer Info, Delivery Option, Totals & Checkout -->
+        <div id="bag-footer" class="p-6 bg-cream-100 border-t border-cream-200 space-y-4">
+            <!-- Customer Name & Fulfillment Option -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label for="customer-name" class="block text-[11px] font-bold uppercase tracking-wider text-espresso-700 mb-1">
+                        Your Name
+                    </label>
+                    <input type="text" id="customer-name" placeholder="e.g., Maya Lin" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-caramel-500">
+                </div>
+                <div>
+                    <label for="delivery-method" class="block text-[11px] font-bold uppercase tracking-wider text-espresso-700 mb-1">
+                        Delivery Method
+                    </label>
+                    <select id="delivery-method" class="w-full px-3 py-2 rounded-xl bg-cream-50 border border-cream-200 text-sm text-espresso-900 focus:outline-none focus:border-caramel-500">
+                        <option value="Standard Shipping">Standard Shipping</option>
+                        <option value="Boutique Studio Pickup">Boutique Pickup</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="space-y-1.5 text-sm pt-1">
+                <div class="flex justify-between text-espresso-700">
+                    <span>Subtotal</span>
+                    <span id="bag-subtotal">₮0</span>
+                </div>
+                <div class="flex justify-between text-espresso-700">
+                    <span>VAT / NÖAT (10%)</span>
+                    <span id="bag-tax">₮0</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-espresso-900 pt-2 border-t border-cream-200">
+                    <span>Total (MNT)</span>
+                    <span id="bag-total">₮0</span>
+                </div>
+            </div>
+
+            <!-- Proceed to Checkout Button -->
+            <button id="checkout-btn" onclick="proceedToCheckout()" disabled class="w-full py-3.5 px-6 rounded-full bg-espresso-800 hover:bg-espresso-700 disabled:bg-espresso-700/40 disabled:cursor-not-allowed text-cream-50 font-semibold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                <span>Proceed to Checkout</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 7. ORDER CONFIRMATION RECEIPT MODAL ==================== -->
+    <div id="order-modal" class="fixed inset-0 bg-espresso-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-cream-50 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-cream-200 text-center space-y-5">
+            <div class="w-16 h-16 rounded-full bg-green-100 text-green-700 flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            
+            <div class="space-y-1.5">
+                <span class="text-xs font-bold uppercase tracking-widest text-caramel-600" id="modal-order-id">Order #OE-4821</span>
+                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900">Order Confirmed!</h3>
+                <p class="text-espresso-700 text-sm" id="modal-customer-msg">
+                    Thank you! We are preparing your parcel with care.
+                </p>
+            </div>
+
+            <!-- Receipt Summary Box -->
+            <div class="bg-cream-100 rounded-2xl p-4 text-left text-sm space-y-2 border border-cream-200">
+                <div class="flex justify-between text-xs font-semibold uppercase text-espresso-700 pb-1 border-b border-cream-200">
+                    <span>Receipt Summary</span>
+                    <span id="modal-delivery-badge">Standard Shipping</span>
+                </div>
+                <div id="modal-items-list" class="space-y-1.5 text-espresso-800 max-h-36 overflow-y-auto pt-1">
+                    <!-- Ordered garments listed here -->
+                </div>
+                <div class="flex justify-between font-bold text-espresso-900 pt-2 border-t border-cream-200">
+                    <span>Total Paid (MNT)</span>
+                    <span id="modal-total">₮0</span>
+                </div>
+            </div>
+
+            <button onclick="closeOrderModal()" class="w-full py-3 rounded-full bg-espresso-800 hover:bg-espresso-700 text-cream-50 font-semibold text-sm transition-colors">
+                Continue Browsing
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== 8. TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-espresso-900 text-cream-50 px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-opacity duration-300">
+        <i class="fa-solid fa-circle-check text-caramel-500"></i>
+        <span id="toast-message">Added to your bag!</span>
+    </div>
+
+    <!-- ==================== 9. JAVASCRIPT APPLICATION LOGIC ==================== -->
+    <script>
+        // Helper to format numbers into clean Mongolian Tugrik (e.g., ₮145,000)
+        function formatMNT(amount) {
+            return `₮${Math.round(amount).toLocaleString('en-US')}`;
+        }
+
+        // -------------------------------------------------------------
+        // A. CLOTHING CATALOG DATA (PRICED IN MNT ₮)
+        // Array of objects representing our slow-living boutique items
+        // -------------------------------------------------------------
+        const products = [
+            {
+                id: 1,
+                name: "Oatmeal Chunky Merino Cardigan",
+                category: "knitwear",
+                price: 165000,
+                description: "Cozy open-front cardigan knitted from 100% ethically sourced merino wool in warm oat milk.",
+                image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=600&q=80",
+                badge: "Bestseller"
+            },
+            {
+                id: 2,
+                name: "Espresso Ribbed Turtleneck",
+                category: "knitwear",
+                price: 135000,
+                description: "Soft-touch dark roast knit sweater with a relaxed fold-over collar and dropped shoulders.",
+                image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=600&q=80",
+                badge: "Stylist Pick"
+            },
+            {
+                id: 3,
+                name: "Terracotta Waffle-Knit Pullover",
+                category: "knitwear",
+                price: 145000,
+                description: "Breathable textured cotton-cashmere blend in warm spiced caramel for crisp mornings.",
+                image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 4,
+                name: "Cream Belgian Linen Button-Down",
+                category: "tops",
+                price: 115000,
+                description: "Airy, stone-washed flax linen shirt with natural coconut buttons and a relaxed drape.",
+                image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=600&q=80",
+                badge: "Essential"
+            },
+            {
+                id: 5,
+                name: "Latte Organic Cotton Poplin Blouse",
+                category: "tops",
+                price: 95000,
+                description: "Crisp yet soft everyday blouse with gently gathered cuffs in a warm steamed-milk hue.",
+                image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 6,
+                name: "Raw-Edge Corduroy Wide Trousers",
+                category: "bottoms",
+                price: 155000,
+                description: "High-waisted, wide-leg trousers crafted from plush walnut-brown cotton corduroy.",
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80",
+                badge: "New Arrival"
+            },
+            {
+                id: 7,
+                name: "Sandstone Pleated Linen Culottes",
+                category: "bottoms",
+                price: 125000,
+                description: "Effortless ankle-length tailored trousers with deep side pockets and elastic back waist.",
+                image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            },
+            {
+                id: 8,
+                name: "Caramel Wool-Blend Trench Coat",
+                category: "outerwear",
+                price: 265000,
+                description: "Unlined double-faced wool coat with a self-tie waist belt for timeless layering.",
+                image: "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=600&q=80",
+                badge: "Limited"
+            },
+            {
+                id: 9,
+                name: "Woven Canvas & Leather Café Tote",
+                category: "outerwear",
+                price: 75000,
+                description: "Heavyweight organic oat canvas carryall with espresso leather straps—fits a 15\" laptop & book.",
+                image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=600&q=80",
+                badge: null
+            }
+        ];
+
+        // Available garment sizes
+        const availableSizes = ["XS", "S", "M", "L"];
+
+        // -------------------------------------------------------------
+        // B. APPLICATION STATE
+        // -------------------------------------------------------------
+        let bag = []; // Stores objects: { product, size, quantity }
+        let selectedSizes = {}; // Tracks currently selected size per product ID (defaults to 'M')
+        let currentCategory = 'all';
+
+        // Initialize default size ('M') for every product
+        products.forEach(p => {
+            selectedSizes[p.id] = 'M';
+        });
+
+        // -------------------------------------------------------------
+        // C. COLLECTION RENDERING & FILTERING
+        // -------------------------------------------------------------
+        function renderProducts(category = 'all') {
+            const productGrid = document.getElementById('product-grid');
+            
+            // Filter products based on selected category tab
+            const filteredProducts = category === 'all' 
+                ? products 
+                : products.filter(item => item.category === category);
+
+            // Generate HTML cards for each garment
+            productGrid.innerHTML = filteredProducts.map(product => {
+                const activeSize = selectedSizes[product.id] || 'M';
+
+                return `
+                <article class="bg-white rounded-3xl overflow-hidden border border-cream-200 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+                    <div>
+                        <!-- Garment Image with Reliable Fallback -->
+                        <div class="relative h-64 overflow-hidden bg-cream-100">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.name}" 
+                                onerror="this.src='https://placehold.co/600x600/EADDCF/3E2723?text=${encodeURIComponent(product.name)}'"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            >
+                            ${product.badge ? `
+                                <span class="absolute top-3 left-3 bg-espresso-900/85 backdrop-blur-xs text-cream-50 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Garment Title, Price & Description -->
+                        <div class="p-6 pb-3">
+                            <div class="flex items-start justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-xl font-bold text-espresso-900 leading-snug">${product.name}</h3>
+                                <span class="font-bold text-caramel-600 text-lg shrink-0">${formatMNT(product.price)}</span>
+                            </div>
+                            <p class="text-espresso-700 text-sm leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Size Selector & Add to Bag Button -->
+                    <div class="px-6 pb-6 pt-2 space-y-3.5">
+                        <!-- Size Selector Pills -->
+                        <div class="flex items-center justify-between pt-2 border-t border-cream-100">
+                            <span class="text-xs font-semibold uppercase tracking-wider text-espresso-700">Select Size</span>
+                            <div class="flex items-center gap-1.5" role="group" aria-label="Choose size for ${product.name}">
+                                ${availableSizes.map(size => `
+                                    <button 
+                                        type="button"
+                                        onclick="selectSize(${product.id}, '${size}')"
+                                        class="w-8 h-8 rounded-lg text-xs font-bold transition-all ${
+                                            activeSize === size 
+                                            ? 'bg-espresso-800 text-cream-50 shadow-xs' 
+                                            : 'bg-cream-100 text-espresso-800 hover:bg-cream-200'
+                                        }"
+                                    >
+                                        ${size}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Add to Bag Action -->
+                        <button onclick="addToBag(${product.id})" class="w-full py-3 px-4 rounded-2xl bg-cream-100 hover:bg-espresso-800 text-espresso-900 hover:text-cream-50 font-semibold text-sm transition-colors flex items-center justify-center gap-2 active:scale-98">
+                            <i class="fa-solid fa-bag-shopping text-xs"></i>
+                            <span>Add to Bag • Size ${activeSize}</span>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            renderProducts(currentCategory);
+        }
+
+        function filterCollection(category) {
+            currentCategory = category;
+
+            // Update active category tab styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.category === category) {
+                    btn.classList.remove('bg-cream-100', 'text-espresso-800', 'hover:bg-cream-200');
+                    btn.classList.add('bg-espresso-800', 'text-cream-50', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-espresso-800', 'text-cream-50', 'shadow-sm');
+                    btn.classList.add('bg-cream-100', 'text-espresso-800', 'hover:bg-cream-200');
+                }
+            });
+
+            renderProducts(category);
+        }
+
+        // -------------------------------------------------------------
+        // D. SHOPPING BAG LOGIC (HANDLES PRODUCT + SIZE COMBINATIONS)
+        // -------------------------------------------------------------
+        function addToBag(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const chosenSize = selectedSizes[productId] || 'M';
+
+            // Check if same garment in the exact same size is already in the bag
+            const existingItem = bag.find(item => item.product.id === productId && item.size === chosenSize);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                bag.push({ product, size: chosenSize, quantity: 1 });
+            }
+
+            updateBagUI();
+            showToast(`Added ${product.name} (${chosenSize}) to bag`);
+        }
+
+        function updateQuantity(productId, size, change) {
+            const itemIndex = bag.findIndex(item => item.product.id === productId && item.size === size);
+            if (itemIndex === -1) return;
+
+            bag[itemIndex].quantity += change;
+
+            // Remove item if quantity drops to 0
+            if (bag[itemIndex].quantity <= 0) {
+                bag.splice(itemIndex, 1);
+            }
+
+            updateBagUI();
+        }
+
+        function removeItem(productId, size) {
+            bag = bag.filter(item => !(item.product.id === productId && item.size === size));
+            updateBagUI();
+        }
+
+        function updateBagUI() {
+            const bagItemsContainer = document.getElementById('bag-items');
+            const bagBadge = document.getElementById('bag-badge');
+            const subtotalEl = document.getElementById('bag-subtotal');
+            const taxEl = document.getElementById('bag-tax');
+            const totalEl = document.getElementById('bag-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            // 1. Update total garment count badge
+            const totalCount = bag.reduce((sum, item) => sum + item.quantity, 0);
+            bagBadge.textContent = totalCount;
+
+            // 2. Render bag items or empty state
+            if (bag.length === 0) {
+                bagItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3 text-espresso-700">
+                        <div class="w-16 h-16 rounded-full bg-cream-200 flex items-center justify-center text-2xl text-espresso-700">
+                            <i class="fa-solid fa-shirt"></i>
+                        </div>
+                        <p class="font-serif text-lg font-bold text-espresso-900">Your shopping bag is empty</p>
+                        <p class="text-sm max-w-xs">Browse our slow-living capsule to add knitwear, linens, and warm staples.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                bagItemsContainer.innerHTML = bag.map(item => `
+                    <div class="flex items-center gap-3.5 bg-white p-3.5 rounded-2xl border border-cream-200 shadow-2xs">
+                        <img 
+                            src="${item.product.image}" 
+                            alt="${item.product.name}"
+                            onerror="this.src='https://placehold.co/100x100/EADDCF/3E2723?text=Piece'"
+                            class="w-16 h-20 rounded-xl object-cover shrink-0 bg-cream-100"
+                        >
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between gap-1">
+                                <h4 class="font-serif font-bold text-espresso-900 text-sm leading-tight truncate">${item.product.name}</h4>
+                                <button onclick="removeItem(${item.product.id}, '${item.size}')" aria-label="Remove item" class="text-espresso-700/60 hover:text-red-600 text-xs p-1 transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-md bg-cream-100 text-espresso-800 border border-cream-200">
+                                    Size: ${item.size}
+                                </span>
+                                <span class="text-caramel-600 font-semibold text-xs">
+                                    ${formatMNT(item.product.price * item.quantity)}
+                                </span>
+                            </div>
+                            
+                            <!-- Quantity Stepper -->
+                            <div class="flex items-center gap-2.5 mt-2.5">
+                                <button onclick="updateQuantity(${item.product.id}, '${item.size}', -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-900 flex items-center justify-center text-xs font-bold transition-colors">
+                                    <i class="fa-solid fa-minus"></i>
+                                </button>
+                                <span class="text-xs font-bold w-4 text-center">${item.quantity}</span>
+                                <button onclick="updateQuantity(${item.product.id}, '${item.size}', 1)" aria-label="Increase quantity" class="w-7 h-7 rounded-lg bg-cream-100 hover:bg-cream-200 text-espresso-900 flex items-center justify-center text-xs font-bold transition-colors">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 3. Calculate Subtotal, VAT / NÖAT (10%), and Total in MNT
+            const subtotal = bag.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            const tax = subtotal * 0.10;
+            const total = subtotal + tax;
+
+            subtotalEl.textContent = formatMNT(subtotal);
+            taxEl.textContent = formatMNT(tax);
+            totalEl.textContent = formatMNT(total);
+        }
+
+        // -------------------------------------------------------------
+        // E. DRAWER & CHECKOUT RECEIPT MODAL CONTROLS
+        // -------------------------------------------------------------
+        function toggleBag(open) {
+            const backdrop = document.getElementById('bag-backdrop');
+            const sidebar = document.getElementById('bag-sidebar');
+
+            if (open) {
+                backdrop.classList.remove('hidden');
+                setTimeout(() => {
+                    sidebar.classList.remove('translate-x-full');
+                }, 10);
+            } else {
+                sidebar.classList.add('translate-x-full');
+                setTimeout(() => {
+                    backdrop.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function proceedToCheckout() {
+            if (bag.length === 0) return;
+
+            // Get customer name & delivery option
+            const nameInput = document.getElementById('customer-name');
+            const deliverySelect = document.getElementById('delivery-method');
+            const customerName = nameInput.value.trim() || "Valued Guest";
+            const deliveryMethod = deliverySelect.value;
+
+            // Calculate final total with 10% VAT / NÖAT
+            const subtotal = bag.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            const total = subtotal * 1.10;
+
+            // Generate random boutique order number
+            const randomOrderNum = Math.floor(1000 + Math.random() * 9000);
+
+            // Populate Receipt Modal
+            document.getElementById('modal-order-id').textContent = `Order #OE-${randomOrderNum}`;
+            document.getElementById('modal-customer-msg').textContent = `Thank you, ${customerName}! Your slow-living pieces are being folded and wrapped in kraft paper.`;
+            document.getElementById('modal-delivery-badge').textContent = deliveryMethod;
+            document.getElementById('modal-total').textContent = formatMNT(total);
+            
+            document.getElementById('modal-items-list').innerHTML = bag.map(item => `
+                <div class="flex justify-between items-center text-xs">
+                    <span>${item.quantity}x ${item.product.name} <strong class="text-espresso-700">(${item.size})</strong></span>
+                    <span class="font-semibold">${formatMNT(item.product.price * item.quantity)}</span>
+                </div>
+            `).join('');
+
+            // Close bag drawer and show receipt modal
+            toggleBag(false);
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            // Reset bag and form
+            bag = [];
+            nameInput.value = '';
+            updateBagUI();
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // -------------------------------------------------------------
+        // F. TOAST NOTIFICATION HELPER
+        // -------------------------------------------------------------
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        // -------------------------------------------------------------
+        // G. INITIALIZE PAGE ON LOAD
+        // -------------------------------------------------------------
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            updateBagUI();
+        });
+    </script>
+</body>
+</html>
